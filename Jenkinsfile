@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Git Version') {
+            steps {
+                sh 'git --version'
+            }
+        }
+
+        stage('Java Version') {
+            steps {
+                sh 'java -version'
+            }
+        }
+
+        stage('Done') {
+            steps {
+                echo 'Pipeline executed successfully'
+            }
+        }
+    }
+}
